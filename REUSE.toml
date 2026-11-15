@@ -6,6 +6,7 @@ SPDX-PackageDownloadLocation = "https://github.com/ironcore-dev/fe-cni"
 [[annotations]]
 path = [
     ".gitignore",
+    ".gitmodules",
     ".golangci.yaml",
     "Dockerfile",
     "go.mod",
