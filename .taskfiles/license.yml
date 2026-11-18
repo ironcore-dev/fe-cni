@@ -20,7 +20,7 @@ tasks:
         --exclude-year
         --skip-existing
         --skip-unrecognised
-        --recursive cmd internal
+        --recursive cmd internal tests
 
   check:
     desc: Check License headers in files
