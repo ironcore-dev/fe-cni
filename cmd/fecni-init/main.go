@@ -30,8 +30,7 @@ const (
 	podCIDRPlaceholder = "__PODCIDR_SUBNET__"
 
 	// Standard in-cluster config paths mounted by kubelet for every pod.
-	//nolint:gosec // G101: This is not a hardcoded credential
-	saTokenPath = "/var/run/secrets/kubernetes.io/serviceaccount/token"
+	saTokenPath = "/var/run/secrets/kubernetes.io/serviceaccount/token" // #nosec G101 -- This is not a hardcoded credential
 	saCAPath    = "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
 )
 
@@ -57,7 +56,7 @@ func main() {
 	}
 
 	log.Println("FeCNI init")
-	log.Printf("Node: %q\n", *nodeName)
+	log.Printf("Node: %q\n", *nodeName) // #nosec G706 -- node name is %q-quoted and operator-controlled; no CR/LF injection possible
 
 	if err := ip.EnableIP6Forward(); err != nil {
 		log.Fatalf("failed to enable IPv6 forwarding: %v", err)
@@ -70,7 +69,7 @@ func main() {
 	if err := renderTemplate(*templatePath, *outputPath, podCIDR); err != nil {
 		log.Fatalf("failed to render conflist: %v", err)
 	}
-	log.Printf("CNI config written with subnet %s at %s", podCIDR, *outputPath)
+	log.Printf("CNI config written with subnet %s at %s", podCIDR, *outputPath) // #nosec G706 -- podCIDR is netip-validated and masked; output path is operator-controlled
 }
 
 // waitForPodCIDR takes a node's name and a function that returns node's podCIDR. It
@@ -83,16 +82,16 @@ func waitForPodCIDR(nodeName string, fetch func(string) (string, error), interva
 	for {
 		podCIDR, err := fetch(nodeName)
 		if err != nil {
-			log.Printf("failed to fetch podCIDR for node %q: %v; retrying in %s", nodeName, err, interval)
+			log.Printf("failed to fetch podCIDR for node %q: %v; retrying in %s", nodeName, err, interval) // #nosec G706 -- error text originates from the local cluster API server over TLS; log forging is not a concern
 			time.Sleep(interval)
 			continue
 		}
 
 		prefix, parseErr := netip.ParsePrefix(podCIDR)
 		if parseErr != nil {
-			log.Printf("node %q has unusable spec.podCIDR %q: %v; waiting %s", nodeName, podCIDR, parseErr, interval)
+			log.Printf("node %q has unusable spec.podCIDR %q: %v; waiting %s", nodeName, podCIDR, parseErr, interval) // #nosec G706 -- values are %q-quoted; netip error messages %q-quote the offending input
 		} else if prefix.Addr().Is4() || prefix.Addr().Is4In6() {
-			log.Printf("node %q podCIDR %q is not an IPv6 prefix; waiting %s", nodeName, podCIDR, interval)
+			log.Printf("node %q podCIDR %q is not an IPv6 prefix; waiting %s", nodeName, podCIDR, interval) // #nosec G706 -- both values are %q-quoted; no CR/LF injection possible
 		} else {
 			return prefix.Masked().String()
 		}
@@ -177,7 +176,7 @@ func fetchPodCIDR(nodeName string) (string, error) {
 // renderTemplate reads the template, substitutes the podCIDR placeholder, and
 // writes the result to the output path.
 func renderTemplate(templatePath, outputPath, podCIDR string) error {
-	tmpl, err := os.ReadFile(templatePath)
+	tmpl, err := os.ReadFile(templatePath) // #nosec G304 -- Internal function; Explicitly opens filepath provided via CLI argument
 	if err != nil {
 		return fmt.Errorf("failed to read template %s: %w", templatePath, err)
 	}
