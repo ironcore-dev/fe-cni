@@ -83,6 +83,8 @@ tasks:
     cmds:
       - echo "linting Go code"
       - golangci-lint run
+      - echo "running security scan"
+      - task: gosec:run
       - echo "linting e2e tests"
       - task: e2e:lint
 
@@ -102,3 +104,5 @@ includes:
     taskfile: .taskfiles/e2e.yml
   license:
     taskfile: .taskfiles/license.yml
+  gosec:
+    taskfile: .taskfiles/gosec.yml

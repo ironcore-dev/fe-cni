@@ -38,3 +38,6 @@ build/
 
 # Directory for local executables
 bin/
+
+# Gosec report
+results.sarif

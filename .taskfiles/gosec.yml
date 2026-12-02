@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+env:
+  GOBIN: '{{.ROOT_DIR}}/{{.LOCAL_BIN}}'
+  REPORT: ./results.sarif
+
+tasks:
+  run:
+    desc: Run Gosec on the codebase
+    deps:
+      - task: _install_gosec
+    cmds:
+      - $GOBIN/gosec ./...
+
+  report:
+    desc: Creates Gosec report in the SARIF format in the project's root directory
+    silent: true
+    deps:
+      - task: _install_gosec
+    cmds:
+      - $GOBIN/gosec -no-fail -fmt sarif -out $REPORT ./...
+      - echo $REPORT
+
+  _install_gosec:
+    internal: true
+    status:
+      - 'test -x $GOBIN/gosec'
+    cmds:
+      - mkdir -p $GOBIN
+      - go install github.com/securego/gosec/v2/cmd/gosec@latest
