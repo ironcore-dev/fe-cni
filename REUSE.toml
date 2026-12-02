@@ -10,6 +10,7 @@ path = [
     ".gitmodules",
     ".golangci.yaml",
     "Dockerfile",
+    "CODEOWNERS",
     "go.mod",
     "go.sum",
     "REUSE.toml",
