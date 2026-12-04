@@ -1,27 +1,39 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: '3'
 
-env:
-  GOBIN: '{{.ROOT_DIR}}/{{.LOCAL_BIN}}'
-  ADDLICENSE_VERSION: v1.1.1
+vars:
+  REUSE_VENV: '{{.ROOT_DIR}}/{{.LOCAL_BIN}}/.reuse-venv'
+  REUSE_BIN: '{{.REUSE_VENV}}/bin/reuse'
+  SPDX_LICENSE: Apache-2.0
+  SPDX_COPYRIGHT: SAP SE or an SAP affiliate company and IronCore contributors
 
 tasks:
   add:
     desc: Add License header to files
     deps:
-      - task: _install_addlicense
+      - task: _install_reuse
     cmds:
-      - find . -name '*.go' -exec $GOBIN/addlicense -f hack/license-header.txt {} +
+      - >-
+        {{.REUSE_BIN}} annotate
+        --license '{{.SPDX_LICENSE}}'
+        --copyright '{{.SPDX_COPYRIGHT}}'
+        --exclude-year
+        --skip-existing
+        --skip-unrecognised
+        --recursive cmd internal tests
 
   check:
     desc: Check License headers in files
     deps:
-      - task: _install_addlicense
+      - task: _install_reuse
     cmds:
-      - find . -name '*.go' -exec  $GOBIN/addlicense -check -c 'IronCore authors' {} +
+      - '{{.REUSE_BIN}} lint'
 
-  _install_addlicense:
+  _install_reuse:
     internal: true
+    status:
+      - test -x '{{.REUSE_BIN}}' && '{{.REUSE_BIN}}' --version
     cmds:
-      - mkdir -p $GOBIN
-      - go install github.com/google/addlicense@$ADDLICENSE_VERSION
+      - mkdir -p '{{.ROOT_DIR}}/{{.LOCAL_BIN}}'
+      - python3 -m venv '{{.REUSE_VENV}}'
+      - '{{.REUSE_VENV}}/bin/pip install --quiet --disable-pip-version-check reuse'
