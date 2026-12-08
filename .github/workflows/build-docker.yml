@@ -1,0 +1,13 @@
+name: Build Docker Image
+
+on:
+  pull_request:
+
+jobs:
+  build:
+    name: Build docker image
+    uses: ./.github/workflows/reusable-docker.yml
+    permissions:
+      contents: read
+    with:
+      push: false
