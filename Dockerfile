@@ -17,7 +17,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build \
 	-o /build/bin/fecni-init \
 	./cmd/fecni-init
 
-FROM alpine:3.22
+FROM alpine:3.25
 
 COPY --from=builder /build/bin/fecni /fecni
 COPY --from=builder /build/bin/fecni-init /fecni-init
