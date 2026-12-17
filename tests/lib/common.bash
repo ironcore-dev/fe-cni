@@ -73,7 +73,7 @@ fecni_image_path() {
 # are present. If any of them is missing, the function returns non-zero
 # return code.
 check_env() {
-  local required_vars="FECNI_BUILD_DIR FECNI_VERSION FECNI_MANIFEST"
+  local required_vars="FECNI_BUILD_DIR FECNI_VERSION"
   local missing=0
 
   for var in $required_vars; do
