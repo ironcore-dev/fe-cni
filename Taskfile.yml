@@ -73,9 +73,13 @@ tasks:
         $ task test:e2e -- tests/smoke.bats
 
     deps:
-      - image
+      - task: image
+        vars:
+          VERSION: test
     cmds:
       - task: e2e:run
+        vars:
+          VERSION: test
 
   lint:
     desc: Run code linters

@@ -14,8 +14,7 @@ deploy_fecni() {
 
   log info "Uploading FeCNI image ($fecni_image) to cluster '$cluster'"
   kind load image-archive "$fecni_image" --name "$cluster"
-
-  kind_kubectl "$cluster" apply -f "$FECNI_MANIFEST"
+  kind_kubectl "$cluster" apply -k "${BATS_TEST_DIRNAME}/manifests/fecni/"
 }
 
 # node_pod_cidrs CLUSTER OUT_MAP

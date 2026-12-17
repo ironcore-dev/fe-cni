@@ -31,7 +31,6 @@ tasks:
     env:
       FECNI_BUILD_DIR: '{{.BUILD_DIR}}'
       FECNI_VERSION: '{{.VERSION}}'
-      FECNI_MANIFEST: './manifests/fecni.yaml'
     cmds:
       - $BATS_BIN {{.ARGS}}
 
