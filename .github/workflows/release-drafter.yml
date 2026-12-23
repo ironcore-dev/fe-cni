@@ -17,5 +17,3 @@ jobs:
       - uses: release-drafter/release-drafter@v8
         with:
           config-name: release-drafter.yml
-  auto_version:
-    runs-on: ubuntu-slim
