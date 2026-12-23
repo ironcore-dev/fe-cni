@@ -1,0 +1,21 @@
+# I have took it from official https://github.com/release-drafter/release-drafter example
+name: Release Drafter
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  update_release_draft:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: release-drafter/release-drafter@v8
+        with:
+          config-name: release-drafter.yml
+  auto_version:
+    runs-on: ubuntu-slim
