@@ -25,10 +25,14 @@ categories:
       label: "major"
   - type: "version-resolver"
     semver-increment: "patch"
-change-template: "- $CHANGE_TITLE - $CHANGE_AUTHORS (#$CHANGE_REFERENCE)"
+change-template: "- $CHANGE_CATEGORY: $CHANGE_TITLE - $CHANGE_AUTHORS (#$CHANGE_REFERENCE) / $CHANGE_DATE"
 # Add # and @ to prevent mentions. Add ` to prevent code blocks.
 change-title-escapes: '\<*_&'
 template: |
   ## Changes
+
+  This changes package was introduced by $CONTRIBUTORS and is a successor to $PREVIOUS_TAG version
+
+  Tervetuloa, $NEW_CONTRIBUTORS, great job - it is a solid first from you all
 
   $CHANGES
