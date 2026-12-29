@@ -33,6 +33,6 @@ template: |
 
   This changes package was introduced by $CONTRIBUTORS and is a successor to $PREVIOUS_TAG version
 
-  Tervetuloa, $NEW_CONTRIBUTORS, great job - it is a solid first from you all
+  Willkommen, $NEW_CONTRIBUTORS, great job - it is a solid first from you all
 
   $CHANGES

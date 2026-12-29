@@ -14,6 +14,22 @@ jobs:
   update_release_draft:
     runs-on: ubuntu-slim
     steps:
-      - uses: release-drafter/release-drafter@v8
+      - name: run the release drafter
+        uses: release-drafter/release-drafter@v8
+        id: release
         with:
           config-name: release-drafter.yml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: run the config file
+        run: |
+          echo ${{steps.release.outputs.resolved_version} > VERSION
+
+      - name: make the version file persist
+        uses: actions/upload-artifact@v7
+        with:
+          name: VERSION
+          path: ./VERSION
+          overwrite: true
+          compression-level: 0
