@@ -15,7 +15,7 @@ jobs:
         with:
           go-version-file: 'go.mod'
 
-      - uses: golangci/golangci-lint-action@v9.3.0
+      - uses: golangci/golangci-lint-action@v10.0.0
 
       - name: Install Task
         uses: go-task/setup-task@v2.2.0
